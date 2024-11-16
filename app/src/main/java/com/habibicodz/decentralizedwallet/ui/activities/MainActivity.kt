@@ -1,25 +1,57 @@
 package com.habibicodz.decentralizedwallet.ui.activities
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.compose.rememberNavController
+import com.habibicodz.decentralizedwallet.ui.navigation.AppNavigation
 import com.habibicodz.decentralizedwallet.ui.theme.DecentralizedWalletTheme
+import com.habibicodz.decentralizedwallet.ui.theme.background
+import com.habibicodz.decentralizedwallet.viewmodels.AppViewModel
 
 class MainActivity : ComponentActivity() {
+    private lateinit var mViewModel: AppViewModel
+    private lateinit var windowInsetsController: WindowInsetsControllerCompat
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        mViewModel = ViewModelProvider(this)[AppViewModel::class.java]
+        windowInsetsController = WindowInsetsControllerCompat(window, window.decorView)
+
         setContent {
+            val navController = rememberNavController()
+            
+            LaunchedEffect(true) {
+                window.statusBarColor = background.toArgb()
+                window.navigationBarColor = background.toArgb()
+                windowInsetsController.isAppearanceLightStatusBars = false
+                windowInsetsController.isAppearanceLightNavigationBars = false
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.isStatusBarContrastEnforced = false
+                    window.isNavigationBarContrastEnforced = false
+                }
+            }
+
             DecentralizedWalletTheme {
                 // A surface container using the 'background' color from the theme
-                Surface (
+                Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-
+                    AppNavigation(
+                        navController = navController,
+                        appViewModel = mViewModel
+                    )
                 }
             }
         }

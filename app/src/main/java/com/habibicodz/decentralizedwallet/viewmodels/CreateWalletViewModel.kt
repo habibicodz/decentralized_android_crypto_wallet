@@ -3,8 +3,7 @@ package com.habibicodz.decentralizedwallet.viewmodels
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.habibicodz.decentralizedwallet.utils.BitcoinUtil
-import com.habibicodz.decentralizedwallet.utils.KeyUtil
+import com.habibicodz.decentralizedwallet.repositories.network.BitcoinRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,15 +24,15 @@ class CreateWalletViewModel(
     fun  startWalletCreation() {
         viewModelScope.launch {
             _progressStatus.emit(WalletCreateStatus.Creating)
-            delay(2000)
+            delay(500)
             _progressStatus.emit(WalletCreateStatus.Created)
-            KeyUtil.generateKeyPair()
+            BitcoinRepository.getInstance().createNewWallet()
             delay(2000)
             _progressStatus.emit(null)
         }
     }
 
-    fun stopWalletCreation() {
+    fun cancelWalletCreation() {
         viewModelScope.launch {
             _progressStatus.emit(null)
         }

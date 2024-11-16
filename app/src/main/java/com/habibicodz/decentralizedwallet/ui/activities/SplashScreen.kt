@@ -35,58 +35,9 @@ class SplashScreen : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val windowInsetsController = remember {
-                WindowInsetsControllerCompat(window, window.decorView)
-            }
 
-            val coroutineScope = rememberCoroutineScope()
-
-            LaunchedEffect(true) {
-                window.statusBarColor = background.toArgb()
-                window.navigationBarColor = background.toArgb()
-                windowInsetsController.isAppearanceLightStatusBars = false
-                windowInsetsController.isAppearanceLightNavigationBars = false
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    window.isStatusBarContrastEnforced = false
-                    window.isNavigationBarContrastEnforced = false
-                }
-
-                coroutineScope.launch {
-                    delay(1000)
-
-                    startActivity(Intent(this@SplashScreen, CreateWalletActivity::class.java))
-                    finish()
-                }
-            }
-
-            Scaffold(
-                containerColor = background
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                    ) {
-                        SplashLogo()
-                    }
-                }
-            }
         }
     }
 }
 
 
-@Composable
-fun SplashLogo() {
-    Image(
-        modifier = Modifier.size(150.dp),
-        painter = painterResource(id = R.drawable.ic_launcher_icon),
-        contentDescription = "App Logo",
-        colorFilter = ColorFilter.tint(color = primary)
-    )
-}

@@ -50,6 +50,12 @@ android {
 }
 
 dependencies {
+    val navVersion = "2.8.4"
+    implementation("androidx.navigation:navigation-compose:$navVersion")
+
+//    implementation("com.google.code.gson:gson:2.11.0")
+
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
@@ -59,8 +65,8 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation(files("libs\\bcpkix-jdk18on-172.jar"))
-    implementation(files("libs\\bcprov-jdk18on-172.jar"))
+    implementation(files("libs/bcpkix-jdk18on-172.jar"))
+    implementation(files("libs/bcprov-jdk18on-172.jar"))
     testImplementation("junit:junit:4.14-SNAPSHOT")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
