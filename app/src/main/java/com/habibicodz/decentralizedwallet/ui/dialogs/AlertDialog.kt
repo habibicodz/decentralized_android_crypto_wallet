@@ -1,6 +1,7 @@
 package com.habibicodz.decentralizedwallet.ui.dialogs
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
@@ -21,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -65,9 +68,11 @@ fun AlertDialog(
                 .padding(20.dp)
         ) {
             iconId?.let {
-                Icon(
+                Image(
+                    modifier = Modifier.size(50.dp).align(Alignment.CenterHorizontally),
+                    colorFilter = ColorFilter.tint(textOnBackground),
                     painter = painterResource(iconId),
-                    contentDescription = "ALERT_DIALOG_ICON"
+                    contentDescription = "Alert Icon",
                 )
             }
 
@@ -94,7 +99,7 @@ fun AlertDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 30.dp)
+                        .padding(top = if (description != null) 0.dp else 30.dp)
                 ) {
                     Spacer(modifier = Modifier.weight(1f))
                     negativeButtonTitle?.let {

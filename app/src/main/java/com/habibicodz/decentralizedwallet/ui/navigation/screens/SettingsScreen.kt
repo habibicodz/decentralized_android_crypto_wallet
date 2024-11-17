@@ -1,20 +1,52 @@
 package com.habibicodz.decentralizedwallet.ui.navigation.screens
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.habibicodz.decentralizedwallet.ui.composables.BigText
-import com.habibicodz.decentralizedwallet.ui.navigation.AppScreen
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.habibicodz.decentralizedwallet.R
+import com.habibicodz.decentralizedwallet.ui.composables.AppBarTitle
+import com.habibicodz.decentralizedwallet.ui.theme.background
+import com.habibicodz.decentralizedwallet.ui.theme.textOnBackground
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen () {
-    Scaffold { innerPadding ->
-        Box (
+fun SettingsScreen(
+    navController: NavHostController
+) {
+    Scaffold(
+        containerColor = background,
+    ) { innerPadding ->
+        Column(
             modifier = Modifier.padding(innerPadding)
         ) {
-            BigText(modifier = Modifier, text = "Splash Screen")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp)
+            ) {
+                IconButton(onClick = { navController.popBackStack() }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.arrow_back),
+                        contentDescription = "Back Button",
+                        tint = textOnBackground
+                    )
+                }
+                AppBarTitle(
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                    title = "Settings"
+                )
+            }
         }
     }
 }

@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import com.habibicodz.decentralizedwallet.ui.navigation.screens.CreateWalletScreen
 import com.habibicodz.decentralizedwallet.ui.navigation.screens.SettingsScreen
 import com.habibicodz.decentralizedwallet.ui.navigation.screens.SplashScreen
+import com.habibicodz.decentralizedwallet.ui.navigation.screens.WalletScreen
 import com.habibicodz.decentralizedwallet.viewmodels.AppViewModel
 
 
@@ -24,11 +25,15 @@ fun AppNavigation(
         }
 
         composable(AppScreen.CreateWalletScreen.route) {
-            CreateWalletScreen()
+            CreateWalletScreen(navController)
+        }
+
+        composable (AppScreen.WalletScreen.route) {
+            WalletScreen(navController)
         }
 
         composable(AppScreen.SettingsScreen.route) {
-            SettingsScreen()
+            SettingsScreen(navController)
         }
     }
 }

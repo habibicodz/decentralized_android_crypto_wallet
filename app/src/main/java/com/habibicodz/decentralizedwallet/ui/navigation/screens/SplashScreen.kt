@@ -13,25 +13,30 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.habibicodz.decentralizedwallet.R
 import com.habibicodz.decentralizedwallet.ui.navigation.AppScreen
-import com.habibicodz.decentralizedwallet.ui.theme.background
 import com.habibicodz.decentralizedwallet.ui.theme.Primary
+import com.habibicodz.decentralizedwallet.ui.theme.background
+import com.habibicodz.decentralizedwallet.utils.PreferenceUtil
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun SplashScreen (
+fun SplashScreen(
     navController: NavHostController
 ) {
     val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+
     LaunchedEffect(true) {
         coroutineScope.launch {
             delay(1000)
-            navController.navigate(AppScreen.CreateWalletScreen.route) {
+            val isWalletCreated = PreferenceUtil.getPrivateKey(context.applicationContext) != null
+            navController.navigate(if (isWalletCreated) AppScreen.WalletScreen.route else AppScreen.CreateWalletScreen.route) {
                 popUpTo(navController.graph.id) {
                     inclusive = true
                 }

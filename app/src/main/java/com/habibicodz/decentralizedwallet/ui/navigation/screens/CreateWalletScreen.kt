@@ -1,5 +1,6 @@
 package com.habibicodz.decentralizedwallet.ui.navigation.screens
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,6 +20,7 @@ import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,25 +32,41 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import com.habibicodz.decentralizedwallet.R
 import com.habibicodz.decentralizedwallet.ui.dialogs.AlertDialog
+import com.habibicodz.decentralizedwallet.ui.navigation.AppScreen
+import com.habibicodz.decentralizedwallet.ui.theme.Primary
 import com.habibicodz.decentralizedwallet.ui.theme.background
 import com.habibicodz.decentralizedwallet.ui.theme.descriptionOnBackground
 import com.habibicodz.decentralizedwallet.ui.theme.onBackground
-import com.habibicodz.decentralizedwallet.ui.theme.Primary
 import com.habibicodz.decentralizedwallet.ui.theme.textOnBackground
 import com.habibicodz.decentralizedwallet.viewmodels.CreateWalletViewModel
+import com.habibicodz.decentralizedwallet.viewmodels.UiEvent
 import com.habibicodz.decentralizedwallet.viewmodels.WalletCreateStatus
 
 @Composable
-fun CreateWalletScreen() {
+fun CreateWalletScreen(
+    navHostController: NavHostController
+) {
     val mViewModel: CreateWalletViewModel = viewModel()
     val walletCreateStatus by mViewModel.progressStatus.collectAsState()
 
+
+    LaunchedEffect(true) {
+        mViewModel.channel.collect {
+            if (it == UiEvent.WalletCreated) {
+                navHostController.navigate(AppScreen.WalletScreen.route) {
+                    popUpTo(navHostController.graph.id) {
+                        inclusive = true
+                    }
+                }
+            }
+        }
+    }
 
     Scaffold(
         containerColor = background
@@ -133,7 +151,10 @@ fun CreateWalletScreen() {
                 WalletButton(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 30.dp, start = 20.dp, end = 20.dp), text = "Create wallet"
+                        .padding(top = 30.dp, start = 20.dp, end = 20.dp),
+                    icon = R.drawable.ic_launcher_icon,
+                    iconTint = Color(0xFF1487FA),
+                    text = "Create wallet"
                 ) {
                     mViewModel.askWalletCreate()
                 }
@@ -144,10 +165,13 @@ fun CreateWalletScreen() {
     }
 }
 
-@Preview
 @Composable
 fun WalletButton(
-    modifier: Modifier = Modifier, text: String = "Sample", onClick: ((Unit) -> Unit)? = null
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int,
+    iconTint: Color = textOnBackground,
+    text: String = "Sample",
+    onClick: ((Unit) -> Unit)? = null
 ) {
 
     Column(
@@ -173,14 +197,14 @@ fun WalletButton(
             Box(
                 modifier = Modifier
                     .size(50.dp)
-                    .background(color = Color(0xFF1487FA), shape = RoundedCornerShape(20.dp))
+                    .background(color = iconTint, shape = RoundedCornerShape(20.dp))
                     .padding(10.dp)
             ) {
                 Image(
                     modifier = Modifier
                         .fillMaxSize()
                         .align(Alignment.Center),
-                    painter = painterResource(id = R.drawable.ic_launcher_icon),
+                    painter = painterResource(id = icon),
                     contentDescription = "Wallet icon",
                     colorFilter = ColorFilter.tint(color = Color(0xFFFFFFFF))
                 )

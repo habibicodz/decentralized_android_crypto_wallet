@@ -1,6 +1,8 @@
 package com.habibicodz.decentralizedwallet.encoding
 
+import org.bouncycastle.util.encoders.Hex
 import java.math.BigInteger
+import java.nio.charset.StandardCharsets
 
 object EncodingUtil {
     object Base58 {
@@ -27,6 +29,14 @@ object EncodingUtil {
             }
 
             return base58.reverse().toString()
+        }
+    }
+
+    object Hex {
+        fun encode (bytes: ByteArray): String = String(org.bouncycastle.util.encoders.Hex.encode(bytes), StandardCharsets.UTF_8)
+        fun decode (hex: String): ByteArray {
+            val byteArray = hex.toByteArray(StandardCharsets.UTF_8)
+            return org.bouncycastle.util.encoders.Hex.decode(byteArray)
         }
     }
 }

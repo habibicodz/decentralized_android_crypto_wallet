@@ -4,6 +4,8 @@ import com.habibicodz.decentralizedwallet.encoding.EncodingUtil
 import com.habibicodz.decentralizedwallet.utils.BitcoinUtil
 import com.habibicodz.decentralizedwallet.utils.EntropyUtil
 import com.habibicodz.decentralizedwallet.utils.HashUtil
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class BitcoinRepository {
     object NetworkByte {
@@ -11,48 +13,44 @@ class BitcoinRepository {
         const val TEST_NET = 0x00
     }
 
-    suspend fun createNewWallet() {
-        val privateKey = EntropyUtil.getRandomEntropy(32)
-        val mainNetAddress = getMainNetAddressFromPrivateKey(privateKey)
-        val base58Encode = EncodingUtil.Base58.encodeBytes(mainNetAddress)
-    }
+    suspend fun getMainNetAddressFromPrivateKey(privateKey: ByteArray): String {
+        return withContext(Dispatchers.IO) {
+            if (privateKey.size != 32) throw Exception("Invalid private key")
+            val networkByte = NetworkByte.MAIN_NET
 
-    private suspend fun getMainNetAddressFromPrivateKey(privateKey: ByteArray): ByteArray {
-        if (privateKey.size != 32) throw Exception("Invalid private key")
-        val networkByte = NetworkByte.MAIN_NET
+            //Derived public key
+            val publicKey = BitcoinUtil.derivePublicFromPrivate(privateKey, true)
 
-        //Derived public key
-        val publicKey = BitcoinUtil.derivePublicFromPrivate(privateKey, true)
+            //SHA256 hashed of the public key
+            val sha256Hashed = HashUtil.hashMessage(publicKey, HashUtil.algoSha256)
 
-        //SHA256 hashed of the public key
-        val sha256Hashed = HashUtil.hashMessage(publicKey, HashUtil.algoSha256)
+            //RIPEMD160 hashed of the SHA256 hashed bytes (This is also called PKH or public key hash)
+            val publicKeyHash = HashUtil.hashMessage(sha256Hashed, HashUtil.algoRipeMD160)
 
-        //RIPEMD160 hashed of the SHA256 hashed bytes (This is also called PKH or public key hash)
-        val publicKeyHash = HashUtil.hashMessage(sha256Hashed, HashUtil.algoRipeMD160)
+            //Prefixed the RIPEMD160 with network byte (This is also called Extended Public key hash or xPkh)
+            val xPublicKeyHash = ByteArray(publicKeyHash.size + 1)
+            xPublicKeyHash[0] = networkByte.toByte()
+            for (i in publicKeyHash.indices) {
+                xPublicKeyHash[i + 1] = publicKeyHash[i]
+            }
 
-        //Prefixed the RIPEMD160 with network byte (This is also called Extended Public key hash or xPkh)
-        val xPublicKeyHash = ByteArray(publicKeyHash.size + 1)
-        xPublicKeyHash[0] = networkByte.toByte()
-        for (i in publicKeyHash.indices) {
-            xPublicKeyHash[i + 1] = publicKeyHash[i]
+            //Double hash the extended public key hash with sha256
+            val doubleSha256Hash = HashUtil.hashMessage (
+                HashUtil.hashMessage(xPublicKeyHash, HashUtil.algoSha256),
+                HashUtil.algoSha256
+            )
+
+            //Checksum of doubleSha256Hash (first four bytes)
+            val checksum = doubleSha256Hash.copyOfRange(0, 4)
+
+            //Final bitcoin address in
+            val bitcoinAddressInBytes = xPublicKeyHash.copyOf(xPublicKeyHash.size + checksum.size)
+            for (i in checksum.indices) {
+                bitcoinAddressInBytes[xPublicKeyHash.size + i] = checksum[i]
+            }
+
+            EncodingUtil.Base58.encodeBytes(bitcoinAddressInBytes)
         }
-
-        //Double hash the extended public key hash with sha256
-        val doubleSha256Hash = HashUtil.hashMessage(
-            HashUtil.hashMessage(xPublicKeyHash, HashUtil.algoSha256),
-            HashUtil.algoSha256
-        )
-
-        //Checksum of doubleSha256Hash (first four bytes)
-        val checksum = doubleSha256Hash.copyOfRange(0, 4)
-
-        //Final bitcoin address in
-        val bitcoinAddressInBytes = xPublicKeyHash.copyOf(xPublicKeyHash.size + checksum.size)
-        for (i in checksum.indices) {
-            bitcoinAddressInBytes[xPublicKeyHash.size + i] = checksum[i]
-        }
-
-        return bitcoinAddressInBytes
     }
 
     companion object {

@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">DecentralizedWallet</string>
+    <string name="app_shared_preferences">app_shared_preferences</string>
+    <string name="private_key_prefs">private_key_prefs</string>
 </resources>

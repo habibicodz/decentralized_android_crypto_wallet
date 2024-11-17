@@ -43,15 +43,6 @@ object BitcoinUtil {
 
     fun isPubKeyCompressed(byteArray: ByteArray) = byteArray.size == 32
 
-    suspend fun generateBitcoinAddress(publicKey: ByteArray): String =
-        withContext(Dispatchers.IO) {
-            val compressedPubKey = compressPublicKey(publicKey)
-
-            ""
-        }
-
-
-
     fun KeyPair.derivePublicKey(compressed: Boolean): ByteArray {
         val publicKey = public as ECPublicKey
         return publicKey.q.getEncoded(compressed)
