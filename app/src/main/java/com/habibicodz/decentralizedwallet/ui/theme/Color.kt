@@ -12,6 +12,12 @@ val Pink40 = Color(0xFF7D5260)
 
 val background = Color(0xFF0F0F0F)
 val onBackground = Color(0xFF161616)
-val textOnBackground = Color(0xFFFFFFFF)
+val textOnBackground = Color(0xFFC7C7C7)
 val descriptionOnBackground = Color(0xFF4E4E4E)
-val primary = Color(0xFF6BC03D)
+
+val OnLight = Color(0xFFE2E2E2)
+
+val LightPrimary = Color(0x806BC03D)
+val Primary = Color(0xFF6BC03D)
+
+val rippleColor = Color(0x33585858)

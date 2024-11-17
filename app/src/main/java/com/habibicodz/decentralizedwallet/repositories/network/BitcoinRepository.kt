@@ -1,11 +1,9 @@
 package com.habibicodz.decentralizedwallet.repositories.network
 
-import android.util.Log
 import com.habibicodz.decentralizedwallet.encoding.EncodingUtil
 import com.habibicodz.decentralizedwallet.utils.BitcoinUtil
 import com.habibicodz.decentralizedwallet.utils.EntropyUtil
 import com.habibicodz.decentralizedwallet.utils.HashUtil
-import org.bouncycastle.crypto.digests.EncodableDigest
 
 class BitcoinRepository {
     object NetworkByte {
@@ -14,14 +12,12 @@ class BitcoinRepository {
     }
 
     suspend fun createNewWallet() {
-        val networkByte = NetworkByte.MAIN_NET
         val privateKey = EntropyUtil.getRandomEntropy(32)
         val mainNetAddress = getMainNetAddressFromPrivateKey(privateKey)
         val base58Encode = EncodingUtil.Base58.encodeBytes(mainNetAddress)
-        Log.d("analyze", "Final MainNet Address: $base58Encode")
     }
 
-    suspend fun getMainNetAddressFromPrivateKey(privateKey: ByteArray): ByteArray {
+    private suspend fun getMainNetAddressFromPrivateKey(privateKey: ByteArray): ByteArray {
         if (privateKey.size != 32) throw Exception("Invalid private key")
         val networkByte = NetworkByte.MAIN_NET
 

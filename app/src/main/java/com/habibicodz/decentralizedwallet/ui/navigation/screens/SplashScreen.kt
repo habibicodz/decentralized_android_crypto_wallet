@@ -13,15 +13,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.habibicodz.decentralizedwallet.R
 import com.habibicodz.decentralizedwallet.ui.navigation.AppScreen
 import com.habibicodz.decentralizedwallet.ui.theme.background
-import com.habibicodz.decentralizedwallet.ui.theme.primary
+import com.habibicodz.decentralizedwallet.ui.theme.Primary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -66,6 +64,6 @@ fun SplashLogo() {
         modifier = Modifier.size(150.dp),
         painter = painterResource(id = R.drawable.ic_launcher_icon),
         contentDescription = "App Logo",
-        colorFilter = ColorFilter.tint(color = primary)
+        colorFilter = ColorFilter.tint(color = Primary)
     )
 }
