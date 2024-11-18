@@ -34,7 +34,6 @@ fun SplashScreen(
 
     LaunchedEffect(true) {
         coroutineScope.launch {
-            delay(1000)
             val isWalletCreated = PreferenceUtil.getPrivateKey(context.applicationContext) != null
             navController.navigate(if (isWalletCreated) AppScreen.WalletScreen.route else AppScreen.CreateWalletScreen.route) {
                 popUpTo(navController.graph.id) {

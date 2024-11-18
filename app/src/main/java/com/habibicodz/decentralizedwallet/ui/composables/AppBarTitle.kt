@@ -13,8 +13,8 @@ fun AppBarTitle(modifier: Modifier = Modifier, title: String, color: Color = tex
     Text(
         modifier = modifier,
         text = title,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 18.sp,
+        fontWeight = FontWeight.Normal,
+        fontSize = 30.sp,
         color = color
     )
 }

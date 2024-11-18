@@ -1,8 +1,10 @@
 package com.habibicodz.decentralizedwallet.ui.navigation.screens
 
 import android.content.Context
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -17,9 +19,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.habibicodz.decentralizedwallet.R
@@ -45,14 +50,15 @@ fun WalletScreen(
         containerColor = background,
         topBar = {
             TopAppBar(
-                title = { Text(text = "Wallet") },
+                title = { Text(text = "Wallet", color = textOnBackground, fontWeight = FontWeight.Normal, fontSize = 34.sp) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = background),
                 actions = {
                     IconButton(onClick = { navController.navigate(AppScreen.SettingsScreen.route) }) {
-                        Icon(
+                        Image(
+                            modifier = Modifier.size(34.dp),
                             painter = painterResource(id = R.drawable.settings_icon),
                             contentDescription = "Settings Button",
-                            tint = textOnBackground
+                            colorFilter = ColorFilter.tint(textOnBackground)
                         )
                     }
                 }
