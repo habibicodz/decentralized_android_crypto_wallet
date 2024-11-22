@@ -92,7 +92,8 @@ fun CreateWalletScreen(
                 negativeButtonTitle = if (walletCreateStatus == WalletCreateStatus.Asking) "Cancel" else null,
                 onPositiveClicked = if (walletCreateStatus == WalletCreateStatus.Asking) {
                     {
-                        mViewModel.startWalletCreation()
+//                        mViewModel.startWalletCreation()
+                        mViewModel.generateBip39Wallet();
                     }
                 } else {
                     null

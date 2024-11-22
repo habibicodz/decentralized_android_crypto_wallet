@@ -22,10 +22,10 @@ class BitcoinRepository {
             val publicKey = BitcoinUtil.derivePublicFromPrivate(privateKey, true)
 
             //SHA256 hashed of the public key
-            val sha256Hashed = HashUtil.hashMessage(publicKey, HashUtil.algoSha256)
+            val sha256Hashed = HashUtil.hashMessage(publicKey, HashUtil.ALGO_SHA_256)
 
             //RIPEMD160 hashed of the SHA256 hashed bytes (This is also called PKH or public key hash)
-            val publicKeyHash = HashUtil.hashMessage(sha256Hashed, HashUtil.algoRipeMD160)
+            val publicKeyHash = HashUtil.hashMessage(sha256Hashed, HashUtil.ALGO_RIPE_MD160)
 
             //Prefixed the RIPEMD160 with network byte (This is also called Extended Public key hash or xPkh)
             val xPublicKeyHash = ByteArray(publicKeyHash.size + 1)
@@ -36,8 +36,8 @@ class BitcoinRepository {
 
             //Double hash the extended public key hash with sha256
             val doubleSha256Hash = HashUtil.hashMessage (
-                HashUtil.hashMessage(xPublicKeyHash, HashUtil.algoSha256),
-                HashUtil.algoSha256
+                HashUtil.hashMessage(xPublicKeyHash, HashUtil.ALGO_SHA_256),
+                HashUtil.ALGO_SHA_256
             )
 
             //Checksum of doubleSha256Hash (first four bytes)

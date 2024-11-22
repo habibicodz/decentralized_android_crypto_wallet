@@ -3,6 +3,7 @@ package com.habibicodz.decentralizedwallet.viewmodels
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.habibicodz.decentralizedwallet.core.Bip39
 import com.habibicodz.decentralizedwallet.encoding.EncodingUtil
 import com.habibicodz.decentralizedwallet.utils.EntropyUtil
 import com.habibicodz.decentralizedwallet.utils.PreferenceUtil
@@ -36,7 +37,6 @@ class CreateWalletViewModel(
             val privateKey = EntropyUtil.getRandomEntropy(32)
             val privateKeyHex = EncodingUtil.Hex.encode(privateKey)
             PreferenceUtil.savePrivateKey(application.applicationContext, privateKeyHex)
-//            Bip39.generateRecoveryPhrase()
             _progressStatus.emit(WalletCreateStatus.Created)
             delay(500)
             _progressStatus.emit(null)
@@ -47,6 +47,12 @@ class CreateWalletViewModel(
     fun cancelWalletCreation() {
         viewModelScope.launch {
             _progressStatus.emit(null)
+        }
+    }
+
+    fun generateBip39Wallet() {
+        viewModelScope.launch {
+            Bip39.generateRecoveryPhrase()
         }
     }
 }
