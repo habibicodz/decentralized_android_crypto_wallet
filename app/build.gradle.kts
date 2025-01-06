@@ -53,8 +53,8 @@ dependencies {
     val navVersion = "2.8.4"
     implementation("androidx.navigation:navigation-compose:$navVersion")
     implementation("com.google.code.gson:gson:2.11.0")
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     //noinspection GradleDependency
     implementation("androidx.core:core-ktx:1.13.1")
